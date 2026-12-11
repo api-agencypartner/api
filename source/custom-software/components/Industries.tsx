@@ -27,8 +27,8 @@ export function Industries() {
           {INDUSTRIES.map((x, i) => {
             const on = i === a;
             return (
-              <div key={x.name} className={'acc__item' + (on ? ' is-on' : '')} onMouseEnter={() => setA(i)}>
-                <button className="acc__btn" aria-expanded={on} aria-controls={'ind-' + i} onClick={() => setA(i)} onFocus={() => setA(i)}>
+              <div key={x.name} className={'acc__item' + (on ? ' is-on' : '')}>
+                <button className="acc__btn" aria-expanded={on} aria-controls={'ind-' + i} onClick={() => setA(i)}>
                   <span className="acc__n">Industry {x.n}</span>
                   <span className="acc__pm" aria-hidden><Icon name={on ? 'minus' : 'plus'} size={16} /></span>
                   <span className="acc__v">{x.name}</span>

@@ -832,3 +832,18 @@ a.rate:hover .rate__src { text-decoration: underline; }
 .rvs { padding: clamp(70px, 5.5vw, 110px) 0; }
 .rv-list { gap: clamp(24px, 2.4vw, 36px); }
 .rvs .sec-head { margin-bottom: clamp(28px, 3vw, 48px); }
+/* hero on large desktops: use more of the width so type and badges keep the 1920 proportions */
+@media (min-width: 1921px) {
+  .hero .wrap { width: calc(100% - 2 * clamp(96px, 6.67vw, 200px)); max-width: none; }
+  .hero__title { font-size: min(10.6cqi, 260px); }
+  .hero__badges img { height: min(7.4cqi, 200px); }
+  .hero__badges img:nth-child(2) { height: min(8cqi, 214px); }
+  .hero__top { grid-template-columns: minmax(0, 1fr) min(26vw, 560px); }
+  .hero__kicker { font-size: min(3.3vw, 76px); }
+  .hdr .wrap { width: calc(100% - 2 * clamp(96px, 6.67vw, 200px)); max-width: none; }
+}
+@media (min-width: 901px) {
+  .hero__badges img { height: clamp(80px, 9.6cqi, 230px); }
+  .hero__badges img:nth-child(2) { height: clamp(86px, 10.2cqi, 245px); }
+}
+@media (min-width: 2200px) { .hero__copy { zoom: 1.22; } }
