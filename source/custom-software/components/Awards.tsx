@@ -66,7 +66,6 @@ export default function Awards() {
             </div>
           ))}
         </div>
-        <div className="awd__progress" aria-hidden><i /></div>
         <div className="awd__cta"><button className="btn btn--blue" data-cta="awards">Work with an award-winning team</button></div>
       </div></div>
     </section>
