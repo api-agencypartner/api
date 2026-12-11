@@ -99,7 +99,6 @@ export default function Solutions() {
             </div>
           </div>
         </div>
-        <div className="sol__progress" aria-hidden><i /></div>
       </div></div>
     </section>
   );

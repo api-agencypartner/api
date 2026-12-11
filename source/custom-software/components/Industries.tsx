@@ -8,6 +8,11 @@ import Tiles from './Tiles';
 
 export function Industries() {
   const [a, setA] = useState(0);
+  // Warm all industry images once the hero has loaded, so switching panels never waits on the network.
+  useEffect(() => {
+    const warm = () => INDUSTRIES.forEach((x) => { const im = new Image(); im.decoding = 'async'; im.src = x.img; im.decode?.().catch(() => {}); });
+    if (document.readyState === 'complete') warm(); else window.addEventListener('load', warm, { once: true });
+  }, []);
   return (
     <div className="ind" id="industries">
       <div className="ind__bg"><Tiles theme="dark" /></div>
@@ -16,7 +21,7 @@ export function Industries() {
           <Eyebrow light>Speciality</Eyebrow>
           <h2 className="h2">Industries</h2>
           <p className="sec-sub">From healthcare to professional services, we have built the kind of software your company needs, and we know the rules it has to follow.</p>
-          <button className="btn btn--white sec-cta" data-cta="industries">Talk to an industry specialist</button>
+          <button className="btn btn--line-dark sec-cta" data-cta="industries">Let’s Discuss Your Project</button>
         </div>
         <div className="acc" data-reveal>
           {INDUSTRIES.map((x, i) => {
@@ -29,7 +34,7 @@ export function Industries() {
                   <span className="acc__v">{x.name}</span>
                 </button>
                 <div className="acc__body" id={'ind-' + i} role="region" aria-label={x.name}>
-                  <div className="acc__img"><img src={x.img} alt="" loading="lazy" /></div>
+                  <div className="acc__img"><img src={x.img} alt="" loading="eager" decoding="async" fetchPriority={i === a ? 'high' : 'low'} /></div>
                   <h3>{x.name}</h3>
                   <p>{x.line}</p>
                   <div className="acc__tags">{x.tags.map((t) => <span key={t}>{t}</span>)}</div>
@@ -75,7 +80,7 @@ export function TechStack() {
           <Eyebrow light>Tools &amp; technologies</Eyebrow>
           <h2 className="h2">Tech Stack</h2>
           <p className="sec-sub">Proven, well-supported technologies chosen for your product, your team and your budget. Never for hype.</p>
-          <button className="btn btn--white sec-cta" data-cta="tech">Get a stack recommendation</button>
+          <button className="btn btn--line-dark sec-cta" data-cta="tech">Let’s Discuss Your Project</button>
         </div>
         <div className="sol__grid tech__grid">
           <div className="sol__tabs" role="tablist" aria-orientation="vertical" aria-label="Technology areas">
@@ -105,7 +110,6 @@ export function TechStack() {
             ))}
           </div>
         </div>
-        <div className="sol__progress tech__progress" aria-hidden><i /></div>
       </div></div>
     </div>
   );

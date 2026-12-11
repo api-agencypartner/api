@@ -246,13 +246,18 @@ export const PROCESS = [
 ];
 
 export const QUALITY = [
-  { t: 'Functional testing', d: 'Every feature is checked against its acceptance criteria before a sprint is allowed to close.', icon: img('qe-functional.png') },
-  { t: 'Integration testing', d: 'APIs, payments and third-party services are verified working together, not just on their own.', icon: img('qe-integration.png') },
-  { t: 'Regression testing', d: 'Automated suites catch whatever new code breaks in old features, before your users find it.', icon: img('qe-regression.png') },
-  { t: 'Accessibility and usability testing', d: 'WCAG checks plus real task flows, so every user can finish what they came to do.', icon: img('qe-accessibility.png') },
-  { t: 'Performance testing', d: 'Load tests and Core Web Vitals budgets keep the product fast on launch day and after.', icon: img('qe-performance.png') },
-  { t: 'Security checks', d: 'OWASP-based reviews, dependency scanning and access-control tests on every release.', icon: img('qe-security.png') },
-  { t: 'Code review', d: 'Every pull request is read by a second senior engineer before it merges. No exceptions.', icon: img('qe-code.png') },
+  { t: 'Functional testing', icon: img('qe-functional.png') },
+  { t: 'Integration testing', icon: img('qe-integration.png') },
+  { t: 'Regression testing', icon: img('qe-regression.png') },
+  { t: 'Accessibility testing', icon: img('qe-accessibility.png') },
+  { t: 'Usability testing', icon: img('qe-usability.png') },
+  { t: 'Performance testing', icon: img('qe-performance.png') },
+  { t: 'Security checks', icon: img('qe-security.png') },
+  { t: 'Code review', icon: img('qe-code.png') },
+  { t: 'Automated test suites', icon: img('qe-automation.png') },
+  { t: 'API & contract testing', icon: img('qe-api.png') },
+  { t: 'Cross-browser & device testing', icon: img('qe-browser.png') },
+  { t: 'User acceptance testing', icon: img('qe-uat.png') },
 ];
 
 export const FAQS = [

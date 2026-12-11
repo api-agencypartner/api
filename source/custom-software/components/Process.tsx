@@ -6,7 +6,7 @@ import { Eyebrow } from './Icons';
 import Tiles from './Tiles';
 
 // The route is drawn in the stage's real pixel size, so the line's draw progress
-// (pathLength 0..1) matches what you see and each step lights up exactly when the line reaches it.
+// matches what you see and each step lights up exactly when the line reaches it.
 const DX = 312, DY = 111, Y0 = 632;
 const fy = (k: number) => Y0 - DY * k;
 function route(w: number, h: number) {
@@ -18,8 +18,6 @@ function route(w: number, h: number) {
   }
   return d + ` C${X(1630)} ${Y(fy(4))} ${X(1650)} ${Y(78)} ${X(1730)} ${Y(70)}`;
 }
-// Where along the route each step's pill sits (0..1), used to time the reveals.
-const STOPS = [0.2, 0.38, 0.56, 0.74, 0.9];
 
 export function Process() {
   const root = useRef<HTMLElement>(null);
@@ -40,11 +38,21 @@ export function Process() {
         gsap.set('.pstep__txt', { opacity: 0, y: 24 });
         gsap.set('.pstep__pill', { opacity: 0, scale: 0.6 });
         gsap.set('.pstep__hatch', { scaleY: 0 });
+        const line = root.current!.querySelector<SVGPathElement>('.proc__line')!;
+        const L = line.getTotalLength();
+        // Find how far along the route each step's pill sits, so a step appears exactly when the line arrives.
+        const stops = PROCESS.map((_, k) => {
+          const px = ((150 + DX * k + 238) * size.w) / 1800;
+          let lo = 0, hi = L;
+          for (let i = 0; i < 30; i++) { const mid = (lo + hi) / 2; if (line.getPointAtLength(mid).x < px) lo = mid; else hi = mid; }
+          return lo / L;
+        });
         const D = 6;
         const tl = gsap.timeline({ defaults: { ease: 'none' } });
-        tl.fromTo('.proc__line, .proc__glow', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: D }, 0);
-        STOPS.forEach((p, k) => {
-          const at = p * D;
+        gsap.set('.proc__line, .proc__glow', { attr: { 'stroke-dasharray': `${L} ${L}`, 'stroke-dashoffset': L } });
+        tl.to('.proc__line, .proc__glow', { attr: { 'stroke-dashoffset': 0 }, duration: D }, 0);
+        stops.forEach((p, k) => {
+          const at = p * D - 0.05;
           tl.to(`.pstep--${k} .pstep__pill`, { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(2)' }, at)
             .to(`.pstep--${k} .pstep__txt`, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, at + 0.05)
             .to(`.pstep--${k} .pstep__hatch`, { scaleY: 1, duration: 0.45, ease: 'power2.out' }, at + 0.1);
@@ -70,8 +78,8 @@ export function Process() {
           <svg viewBox={size ? `0 0 ${size.w} ${size.h}` : '0 0 1 1'} className="proc__svg" aria-hidden>
             <defs><linearGradient id="pl" x1="0" x2="1" gradientUnits="objectBoundingBox"><stop stopColor="#4D71FB" /><stop offset=".5" stopColor="#8565FC" /><stop offset="1" stopColor="#24D5F6" /></linearGradient></defs>
             <path d={d} className="proc__track" />
-            <path d={d} className="proc__glow" pathLength={1} />
-            <path d={d} className="proc__line" pathLength={1} />
+            <path d={d} className="proc__glow" />
+            <path d={d} className="proc__line" />
           </svg>
           {PROCESS.map((s, k) => (
             <div key={s.n} className={'pstep pstep--' + k} style={{ left: `${((150 + DX * k) / 1800) * 100}%`, top: `${(fy(k) / 760) * 100}%` }}>
@@ -92,50 +100,24 @@ export function Process() {
 }
 
 export function Quality() {
-  const root = useRef<HTMLElement>(null);
-  const track = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
-      mm.add('(min-width: 900px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)', () => {
-        const dist = () => Math.max(0, track.current!.scrollWidth - track.current!.clientWidth);
-        root.current!.style.setProperty('--qe-dist', `${dist()}px`);
-        gsap.to(track.current!.querySelector('.qe__rail'), {
-          x: () => -dist(), ease: 'none',
-          scrollTrigger: {
-            trigger: root.current, start: 'top top', end: 'bottom bottom', scrub: 0.4, invalidateOnRefresh: true,
-            onRefresh: () => root.current?.style.setProperty('--qe-dist', `${dist()}px`),
-            onUpdate: (st) => root.current?.style.setProperty('--qe-p', st.progress.toFixed(3)),
-          },
-        });
-      });
-    }, root);
-    return () => ctx.revert();
-  }, []);
+  const cards = (k: number) => QUALITY.map((q) => (
+    <article className="qcard" key={q.t + k} aria-hidden={k === 1}>
+      <img src={q.icon} alt="" width={64} height={64} loading="lazy" />
+      <h3>{q.t}</h3>
+    </article>
+  ));
   return (
-    <section className="qe" id="quality" ref={root}>
-      <div className="qe__stick">
-        <div className="wrap qe__head">
-          <div>
-            <Eyebrow light>Standards</Eyebrow>
-            <h2 className="h2">Quality engineering from first sprint to final release</h2>
-            <p className="sec-sub sec-sub--left">Demos hide problems; production finds them. So testing runs inside every sprint, not in a panic the week before launch, and you see the results in every demo.</p>
-          </div>
-          <button className="btn btn--outline" data-cta="quality">Let’s discuss your product</button>
+    <section className="qe" id="quality">
+      <div className="wrap qe__head" data-reveal>
+        <div>
+          <Eyebrow light>Standards</Eyebrow>
+          <h2 className="h2">Quality engineering from first sprint to final release</h2>
+          <p className="sec-sub sec-sub--left">Demos hide problems; production finds them. So testing runs inside every sprint, not in a panic the week before launch, and you see the results in every demo.</p>
         </div>
-        <div className="qe__track" ref={track} aria-label="Quality engineering practices">
-          <div className="qe__rail">
-            {QUALITY.map((q, i) => (
-              <article className="qcard" key={q.t}>
-                <img src={q.icon} alt="" width={64} height={64} />
-                <h3>{q.t}</h3>
-                <p>{q.d}</p>
-                <span className="qcard__n">{String(i + 1).padStart(2, '0')}</span>
-              </article>
-            ))}
-          </div>
-        </div>
-        <div className="wrap qe__bar" aria-hidden><i /></div>
+        <button className="btn btn--outline" data-cta="quality">Let’s discuss your product</button>
+      </div>
+      <div className="qe__marquee" aria-label={'Quality engineering practices: ' + QUALITY.map((q) => q.t).join(', ')}>
+        <div className="qe__belt">{cards(0)}{cards(1)}</div>
       </div>
     </section>
   );
