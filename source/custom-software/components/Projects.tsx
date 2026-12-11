@@ -22,6 +22,7 @@ export default function Projects() {
         gsap.set(cards.slice(1).map((c) => q(c, '.case__img')), { scale: 1.22, yPercent: -6 });
         gsap.set(cards.slice(1).map((c) => q(c, '.case__ui')), { autoAlpha: 0, y: 70 });
 
+        let last = 0;
         const tl = gsap.timeline({ defaults: { ease: 'none' } });
         const starts: number[] = [0];
         cards.forEach((c, i) => {
@@ -44,7 +45,7 @@ export default function Projects() {
             onUpdate: () => {
               const t = tl.time();
               let a = 0; starts.forEach((s, k) => { if (t >= s) a = k; });
-              setActive(a);
+              if (a !== last) { last = a; setActive(a); }
             },
           },
         }).add(tl);

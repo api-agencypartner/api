@@ -18,7 +18,7 @@ export default function Tiles({ theme = 'light', className = '' }: { theme?: 'li
     const seed = (i: number) => { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); };
 
     const resize = () => {
-      const r = cv.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1);
+      const r = cv.getBoundingClientRect(); dpr = Math.min(1.25, window.devicePixelRatio || 1);
       w = r.width; h = r.height; cv.width = w * dpr; cv.height = h * dpr;
       cols = Math.ceil(w / P) + 1; rows = Math.ceil(h / P) + 1;
       base = Array.from({ length: cols * rows }, (_, i) => seed(i + 1));
@@ -45,7 +45,7 @@ export default function Tiles({ theme = 'light', className = '' }: { theme?: 'li
     const loop = (t: number) => {
       raf = 0; if (!visible) return;
       // Skip redraws while the page is scrolling, so the canvas never competes with scroll frames.
-      if (t - last > 50 && t - scrolledAt > 180) {
+      if (t - last > 66 && t - scrolledAt > 220) {
         last = t;
         const ox = (w - (cols - 1) * P) / 2;
         for (let i = 0; i < heat.length; i++) heat[i] *= 0.9;

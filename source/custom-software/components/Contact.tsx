@@ -106,6 +106,7 @@ export function Footer() {
         </div>
       </div>
       <div className="mbar">
+        <a href="#top" className="mbar__logo" aria-label="Agency Partner Interactive, back to top"><img src={img('logo-mark.png')} alt="" width={30} height={22} /></a>
         <a href={CONTACT.phoneHref} className="mbar__call" aria-label={'Call ' + CONTACT.phone}><Icon name="phone" size={20} /></a>
         <button className="btn btn--blue" data-cta="mobile-bar">Book a free consultation</button>
       </div>

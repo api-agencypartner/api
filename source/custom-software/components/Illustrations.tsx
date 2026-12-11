@@ -126,7 +126,7 @@ function AI({ on }: { on: boolean }) {
       <div className="il-core"><svg viewBox="0 0 24 24" width="28" height="28"><path fill="#fff" d="M12 2c.6 4.6 2.4 7.4 7 8-4.6.6-6.4 3.4-7 8-.6-4.6-2.4-7.4-7-8 4.6-.6 6.4-3.4 7-8z" /></svg></div>
       <div className="g il-chat" style={{ left: 40, top: 30, width: 188, height: 48 }}><span className="il-av" /><p className="il-t1">Summarize this week’s tickets</p><p className="il-t2">You · 9:41</p></div>
       <span className="il-pill il-pill--violet" style={{ left: 326, top: 30 }}>RAG · Agents · Automations</span>
-      <div className="g il-asst" style={{ left: 290, top: 178, width: 186, height: 90 }}>
+      <div className="g il-asst" style={{ left: 270, top: 178, width: 216, height: 90 }}>
         <span className="il-spark">✦</span><p className="il-t1">Assistant</p><span className="il-pill il-pill--cyan il-pill--sm">Streaming</span>
         <i className="l1" /><i className="l2" /><i className="l3" />
       </div>
@@ -145,12 +145,14 @@ function Enterprise({ on }: { on: boolean }) {
       <div className="g il-table" style={{ left: 30, top: 18, width: 340, height: 270 }}>
         <p className="il-t1 il-th">Approvals</p><span className="il-pill" style={{ right: 16, top: 14 }}>This week</span>
         <div className="il-thead"><span>Request</span><span>Status</span><span>Amount</span></div>
+        <div className="il-tbody">
         {rows.map(([n, s, st, a, c], i) => (
           <div key={n} className="il-tr" style={{ animationDelay: `${0.15 + i * 0.12}s` }}>
             <span className={'il-dot' + (c ? ' c' : '')} /><p>{n}<small>{s}</small></p>
             <span className={'il-st il-st--' + st.split(' ')[0].toLowerCase()}>{st}</span><em>{a}</em>
           </div>
         ))}
+        </div>
       </div>
       <div className="g il-cap" style={{ left: 386, top: 18, width: 158, height: 140 }}>
         <p className="il-t2">Capacity</p>

@@ -11,13 +11,17 @@ export function Header() {
   const [stuck, setStuck] = useState(false);
   const [hidden, setHidden] = useState(false);
   useEffect(() => {
-    const on = () => {
+    let raf = 0;
+    const cases = () => document.querySelector('.cases');
+    const run = () => {
+      raf = 0;
       setStuck(window.scrollY > 120);
       // Step out of the way while the full-screen project cards are on screen.
-      const c = document.querySelector('.cases');
+      const c = cases();
       if (c) { const r = c.getBoundingClientRect(); setHidden(r.top <= 1 && r.bottom >= window.innerHeight - 1); }
     };
-    on(); window.addEventListener('scroll', on, { passive: true });
+    const on = () => { if (!raf) raf = requestAnimationFrame(run); };
+    run(); window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
   }, []);
   return (
@@ -39,15 +43,20 @@ export function Header() {
 function Rotator() {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [ready, setReady] = useState(false);
   useEffect(() => {
+    Promise.all(HERO.images.map((src) => { const im = new Image(); im.src = src; return im.decode().catch(() => {}); })).then(() => setReady(true));
+  }, []);
+  useEffect(() => {
+    if (!ready) return;
     if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t = setInterval(() => setI((x) => (x + 1) % HERO.images.length), 900);
     return () => clearInterval(t);
-  }, [paused]);
+  }, [paused, ready]);
   return (
     <div className="rot" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} aria-label="Recent product work">
       {HERO.images.map((src, k) => (
-        <img key={src} src={src} alt="" className={k === i ? 'is-on' : k === (i - 1 + HERO.images.length) % HERO.images.length ? 'is-prev' : ''} loading={k < 2 ? 'eager' : 'lazy'} />
+        <img key={src} src={src} alt="" className={k === i ? 'is-on' : k === (i - 1 + HERO.images.length) % HERO.images.length ? 'is-prev' : ''} loading="eager" decoding="async" fetchPriority={k === 0 ? 'high' : 'low'} />
       ))}
     </div>
   );
@@ -93,7 +102,7 @@ export default function Hero() {
           <form className="hero__form" onSubmit={(e) => { e.preventDefault(); open({ email, source: 'hero' }); }}>
             <label className="sr" htmlFor="hero-email">Work email</label>
             <input id="hero-email" type="email" placeholder="Enter your work email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
-            <button className="btn btn--dark" type="submit">Book a consultation call <Icon name="arrow" size={18} /></button>
+            <button className="btn btn--dark" type="submit"><span className="hide-sm">Book a consultation call</span><span className="show-sm">Book a call</span> <Icon name="arrow" size={18} /></button>
           </form>
           <p className="hero__micro">{HERO.microcopy}</p>
         </div>

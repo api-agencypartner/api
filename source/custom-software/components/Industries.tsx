@@ -66,6 +66,15 @@ export function TechStack() {
     }, root);
     return () => ctx.revert();
   }, [n]);
+
+  // On small screens the tabs sit in a horizontal row: keep the active one in view.
+  const rowRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = rowRef.current; if (!row || row.scrollWidth <= row.clientWidth + 2) return;
+    const t = row.children[a] as HTMLElement | undefined; if (!t) return;
+    row.scrollTo({ left: t.offsetLeft - (row.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+  }, [a]);
+
   const pick = (i: number) => {
     const s = st.current;
     if (!s) { setA(i); return; }
@@ -83,7 +92,7 @@ export function TechStack() {
           <button className="btn btn--line-dark sec-cta" data-cta="tech">Let’s Discuss Your Project</button>
         </div>
         <div className="sol__grid tech__grid">
-          <div className="sol__tabs" role="tablist" aria-orientation="vertical" aria-label="Technology areas">
+          <div className="sol__tabs" ref={rowRef} role="tablist" aria-orientation="vertical" aria-label="Technology areas">
             {TECH.map((x, i) => (
               <button key={x.id} role="tab" aria-selected={i === a} aria-controls="tech-panel" className={'sol__tab sol__tab--plain' + (i === a ? ' is-on' : '')} onClick={() => pick(i)}>
                 <span className="sol__ic"><Icon name={x.icon as IconName} size={20} /></span>

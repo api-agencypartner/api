@@ -14,7 +14,7 @@ export default function Reviews() {
         gsap.utils.toArray<HTMLElement>('.rv').forEach((c, i) => {
           const tl = gsap.timeline({ scrollTrigger: { trigger: c, start: 'top 82%' } });
           tl.from(c, { x: 160 + i * 40, opacity: 0, duration: 1.1, ease: 'expo.out' })
-            .from(c.querySelector('.rv__logo img'), { scale: 1.3, filter: 'blur(10px)', duration: 1.2, ease: 'power3.out' }, 0)
+            .from(c.querySelector('.rv__logo img'), { scale: 1.2, duration: 1.2, ease: 'power3.out' }, 0)
             .add(() => c.classList.add('is-lit'), 0.5)
             .from(c.querySelectorAll('.rv__person > *'), { y: 16, opacity: 0, stagger: 0.07, duration: 0.6 }, 0.35);
         });

@@ -31,6 +31,15 @@ export default function Solutions() {
     return () => ctx.revert();
   }, [n]);
 
+
+  // On small screens the tabs sit in a horizontal row: keep the active one in view.
+  const rowRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = rowRef.current; if (!row || row.scrollWidth <= row.clientWidth + 2) return;
+    const t = row.children[a] as HTMLElement | undefined; if (!t) return;
+    row.scrollTo({ left: t.offsetLeft - (row.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+  }, [a]);
+
   const pick = (i: number) => {
     const s = st.current;
     if (!s) { setA(i); return; }
@@ -57,7 +66,7 @@ export default function Solutions() {
           <button className="btn btn--blue" data-cta="solutions">Book a strategy call</button>
         </div>
         <div className="sol__grid">
-          <div className="sol__tabs" role="tablist" aria-orientation="vertical" aria-label="Solutions">
+          <div className="sol__tabs" ref={rowRef} role="tablist" aria-orientation="vertical" aria-label="Solutions">
             {SOLUTIONS.map((x, i) => (
               <button
                 key={x.id} role="tab" id={'sol-t-' + x.id} aria-controls="sol-panel" aria-selected={i === a} tabIndex={i === a ? 0 : -1}

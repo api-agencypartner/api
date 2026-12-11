@@ -25,9 +25,11 @@ export function Stripe() {
     const measure = () => { w = (el.firstElementChild as HTMLElement).offsetWidth; };
     measure(); window.addEventListener('resize', measure);
     const st = ScrollTrigger.create({ onUpdate: (s) => { dir = s.direction === 1 ? -1 : 1; boost = Math.min(18, Math.abs(s.getVelocity()) / 120); } });
-    const f = () => { x += dir * (1.1 + boost); boost *= 0.92; if (x <= -w) x += w; if (x > 0) x -= w; el.style.transform = `translate3d(${x}px,0,0)`; raf = requestAnimationFrame(f); };
+    let vis = true;
+    const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis && !raf) raf = requestAnimationFrame(f); }); io.observe(el.parentElement!);
+    const f = () => { if (!vis) { raf = 0; return; } x += dir * (1.1 + boost); boost *= 0.92; if (x <= -w) x += w; if (x > 0) x -= w; el.style.transform = `translate3d(${x}px,0,0)`; raf = requestAnimationFrame(f); };
     raf = requestAnimationFrame(f);
-    return () => { cancelAnimationFrame(raf); st.kill(); window.removeEventListener('resize', measure); };
+    return () => { io.disconnect(); cancelAnimationFrame(raf); st.kill(); window.removeEventListener('resize', measure); };
   }, []);
   const set = ABOUT.stripe.map((s) => <span key={s}><i aria-hidden>•</i>/{s}</span>);
   return (
@@ -82,7 +84,6 @@ export default function About() {
             <span className="stat__ic"><Icon name={s.icon as IconName} size={22} /></span>
             <p className="stat__v"><Counter to={s.value} dec={s.dec} run={run} /><sup>{s.suffix}</sup></p>
             <p className="stat__l"><i />{s.label}</p>
-            <p className="stat__n">{s.note}</p>
           </article>
         ))}
       </div>
