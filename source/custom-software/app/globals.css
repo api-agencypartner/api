@@ -820,3 +820,15 @@ a.rate:hover .rate__src { text-decoration: underline; }
 @keyframes belt { to { transform: translateX(calc(-50% - 12px)); } }
 .qe__belt .qcard { width: clamp(240px, 17vw, 320px); min-height: 0; padding: 32px 30px 34px; flex: none; }
 .qe__belt .qcard img { margin-bottom: 34px; }
+/* ===== shorter scroll distances for pinned sections (layout unchanged) ===== */
+.cases { height: calc(100svh + (var(--n) - 1) * 65svh); }
+@media (min-width: 1000px) and (min-height: 760px) {
+  .sol { height: 220vh; }
+  .tech { height: 220vh; }
+  .awd { height: 165vh; }
+}
+@media (min-width: 1000px) and (min-height: 680px) { .proc { height: 210vh; } }
+/* reviews: tighter rhythm */
+.rvs { padding: clamp(70px, 5.5vw, 110px) 0; }
+.rv-list { gap: clamp(24px, 2.4vw, 36px); }
+.rvs .sec-head { margin-bottom: clamp(28px, 3vw, 48px); }
