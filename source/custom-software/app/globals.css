@@ -990,3 +990,6 @@ a.rate:hover .rate__src { text-decoration: underline; }
 .rvs__div { width: 1px; align-self: stretch; background: #e3e6ee; margin: 0 4px; }
 @media (min-width: 901px) { .hero__tag { top: .16em; transform: translateY(-100%); } }
 .rv mark { background: none !important; font-weight: 600; text-decoration: none; }
+/* hero email field 25% narrower on desktop; button keeps its size */
+@media (min-width: 901px) { .hero__form { width: fit-content; max-width: none; } .hero__form input { flex: none; width: 324px; } }
+@media (min-width: 1921px) { .hero__form input { width: 300px; } }
