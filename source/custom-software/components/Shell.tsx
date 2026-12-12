@@ -57,6 +57,16 @@ export default function Shell({ children }: { children: React.ReactNode }) {
     return () => io.disconnect();
   }, []);
 
+  // Every link to another site opens in a new tab (also for links added later).
+  useEffect(() => {
+    const mark = () => document.querySelectorAll<HTMLAnchorElement>('a[href^="http"]').forEach((a) => {
+      if (a.target !== '_blank') { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+    });
+    mark();
+    const mo = new MutationObserver(mark); mo.observe(document.body, { childList: true, subtree: true });
+    return () => mo.disconnect();
+  }, []);
+
   // Any element with data-cta opens the booking panel.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {

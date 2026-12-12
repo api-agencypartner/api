@@ -94,10 +94,10 @@ export default function Hero() {
               <span className="rate__logo rate__logo--clutch" aria-hidden><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="20" fill="#17313B" /><path d="M24.6 25.2a7 7 0 1 1 0-10.4l2.3-2.3a10.3 10.3 0 1 0 0 15z" fill="#fff" /><circle cx="20.4" cy="20" r="3.3" fill="#FF3D2E" /></svg></span>
               <span className="rate__num">4.9 <Stars /></span><span className="rate__src">95 Clutch reviews</span>
             </a>
-            <span className="rate">
+            <a href={CONTACT.goodfirms} className="rate" aria-label="Rated 4.9 from 56 GoodFirms reviews">
               <span className="rate__logo rate__logo--gf" aria-hidden><svg viewBox="0 0 40 40" width="40" height="40"><path d="M20 2l15 5v12c0 9-6.5 15.6-15 19C11.5 34.6 5 28 5 19V7z" fill="#E7A93A" /><path d="M20 12l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z" fill="#fff" /></svg></span>
               <span className="rate__num">4.9 <Stars /></span><span className="rate__src">56 GoodFirms reviews</span>
-            </span>
+            </a>
           </div>
           <form className="hero__form" onSubmit={(e) => { e.preventDefault(); open({ email, source: 'hero' }); }}>
             <label className="sr" htmlFor="hero-email">Work email</label>

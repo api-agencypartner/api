@@ -7,6 +7,7 @@ export const CONTACT = {
   phoneHref: 'tel:+18776822012',
   email: 'sales@agencypartner.com',
   clutch: 'https://clutch.co/profile/agency-partner-interactive',
+  goodfirms: 'https://www.goodfirms.co/company/agency-partner-interactive',
   behance: 'https://www.behance.net/agencypartnertx',
   caseStudies: 'https://agencypartner.com/case-study/',
 };
