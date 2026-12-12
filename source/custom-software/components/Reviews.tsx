@@ -37,7 +37,7 @@ export default function Reviews() {
           </div>
           <div className="rvs__cta">
             <a className="rvs__score" href={CONTACT.clutch}>
-              <strong>4.9</strong><span><Stars /><small>Average from 95 Clutch reviews</small></span>
+              <img className="rvs__logo" src={img('clutch-word.png')} alt="Clutch" /><i className="rvs__div" aria-hidden /><strong>4.9</strong><span><Stars /><small>Average from 95 Clutch reviews</small></span>
             </a>
           </div>
         </div>

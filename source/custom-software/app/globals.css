@@ -985,3 +985,6 @@ a.rate:hover .rate__src { text-decoration: underline; }
 /* process: CTA sits under the heading */
 .proc__head.sec-head--split { flex-direction: column; align-items: flex-start; gap: 22px; }
 .ftr__h { font-weight: 500; letter-spacing: -.035em; }
+.rvs__score { gap: 16px; }
+.rvs__logo { height: 34px; width: auto; filter: brightness(.55) contrast(1.4); }
+.rvs__div { width: 1px; align-self: stretch; background: #e3e6ee; margin: 0 4px; }
