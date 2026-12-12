@@ -988,3 +988,5 @@ a.rate:hover .rate__src { text-decoration: underline; }
 .rvs__score { gap: 16px; }
 .rvs__logo { height: 34px; width: auto; filter: brightness(.55) contrast(1.4); }
 .rvs__div { width: 1px; align-self: stretch; background: #e3e6ee; margin: 0 4px; }
+@media (min-width: 901px) { .hero__tag { top: .16em; transform: translateY(-100%); } }
+.rv mark { background: none !important; font-weight: 600; text-decoration: none; }
