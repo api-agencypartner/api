@@ -8,13 +8,39 @@ import Tiles from './Tiles';
 
 export function Industries() {
   const [a, setA] = useState(0);
+  const root = useRef<HTMLDivElement>(null);
+  const st = useRef<ScrollTrigger | null>(null);
+  const n = INDUSTRIES.length;
   // Warm all industry images once the hero has loaded, so switching panels never waits on the network.
   useEffect(() => {
     const warm = () => INDUSTRIES.forEach((x) => { const im = new Image(); im.decoding = 'async'; im.src = x.img; im.decode?.().catch(() => {}); });
     if (document.readyState === 'complete') warm(); else window.addEventListener('load', warm, { once: true });
   }, []);
+  // On desktop the section holds still while scrolling moves through the industries, like the Tech tabs.
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
+      mm.add('(min-width: 1000px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)', () => {
+        st.current = ScrollTrigger.create({
+          trigger: root.current, start: 'top top', end: 'bottom bottom',
+          onUpdate: (s) => setA((cur) => { const raw = s.progress * n; const nx = Math.min(n - 1, Math.floor(raw)); return nx !== cur && Math.abs(raw - (nx > cur ? nx : cur)) < 0.12 ? cur : nx; }),
+        });
+        return () => { st.current = null; };
+      });
+    }, root);
+    return () => ctx.revert();
+  }, [n]);
+  // A click still opens an industry: on desktop it scrolls to that industry's stretch so scroll and click agree.
+  const pick = (i: number) => {
+    const s = st.current;
+    if (!s) { setA(i); return; }
+    const y = s.start + (s.end - s.start) * ((i + 0.5) / n);
+    const l = (window as unknown as { __lenis?: { scrollTo: (y: number, o?: object) => void } }).__lenis;
+    if (l) l.scrollTo(y, { duration: 0.9 }); else window.scrollTo({ top: y, behavior: 'smooth' });
+  };
   return (
-    <div className="ind" id="industries">
+    <div className="ind" id="industries" ref={root}>
+      <div className="ind__stick">
       <div className="ind__bg"><Tiles theme="dark" /></div>
       <div className="wrap">
         <div className="sec-head sec-head--split" data-reveal>
@@ -30,7 +56,7 @@ export function Industries() {
             const on = i === a;
             return (
               <div key={x.name} className={'acc__item' + (on ? ' is-on' : '')}>
-                <button className="acc__btn" aria-expanded={on} aria-controls={'ind-' + i} onClick={() => setA(i)}>
+                <button className="acc__btn" aria-expanded={on} aria-controls={'ind-' + i} onClick={() => pick(i)}>
                   <span className="acc__n">Industry {x.n}</span>
                   <span className="acc__pm" aria-hidden><Icon name={on ? 'minus' : 'plus'} size={16} /></span>
                   <span className="acc__v">{x.name}</span>
@@ -45,6 +71,7 @@ export function Industries() {
             );
           })}
         </div>
+      </div>
       </div>
     </div>
   );

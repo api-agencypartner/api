@@ -999,3 +999,12 @@ a.rate:hover .rate__src { text-decoration: underline; }
 .qe__belt .qcard img { margin-bottom: 28px; width: 56px; height: 56px; }
 /* tiles: fade is baked into the canvas now, no CSS mask or opacity layer */
 .tiles--light, .tiles--dark { -webkit-mask: none; mask: none; opacity: 1; }
+/* industries: held in place while scrolling moves through the six industries (desktop) */
+.ind__stick { position: relative; }
+@media (min-width: 1000px) and (min-height: 700px) {
+  .ind { height: 340vh; padding: 0; }
+  .ind__stick { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 50px; }
+  .ind .sec-head { margin-bottom: clamp(18px, 3vh, 44px); }
+  .ind .acc { height: min(clamp(520px, 36vw, 693px), calc(100vh - 300px)); }
+  .ind__bg { inset: 0 0 50%; }
+}
