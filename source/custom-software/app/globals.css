@@ -1008,3 +1008,6 @@ a.rate:hover .rate__src { text-decoration: underline; }
   .ind .acc { height: min(clamp(520px, 36vw, 693px), calc(100vh - 300px)); }
   .ind__bg { inset: 0 0 50%; }
 }
+/* reviews: stat label on one line; thumbnail fills the card height so there is no gap under it */
+.rv__stat small { max-width: none; white-space: nowrap; }
+@media (min-width: 1001px) { .rv__logo { aspect-ratio: auto; min-height: 100%; } }
