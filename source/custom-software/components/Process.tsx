@@ -69,9 +69,11 @@ export function Process() {
     <section className="proc" ref={root} id="process">
       <div className="proc__pin">
         <div className="proc__bg"><Tiles theme="dark" /></div>
-        <div className="wrap proc__head">
-          <Eyebrow light>Process</Eyebrow>
-          <h2 className="h2">From idea to launch in <span className="accent">five clear steps</span></h2>
+        <div className="wrap proc__head sec-head--split">
+          <div>
+            <Eyebrow light>Process</Eyebrow>
+            <h2 className="h2">From idea to launch in <span className="accent">five clear steps</span></h2>
+          </div>
           <button className="btn btn--outline" data-cta="process">Let’s discuss your product</button>
         </div>
         <div className="proc__stair" ref={stair}>

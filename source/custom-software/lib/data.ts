@@ -80,7 +80,7 @@ export const ABOUT = {
     { t: 'strategy', a: true }, { t: ' to help businesses grow.', a: false },
   ],
   stats: [
-    { value: 100, suffix: '%', label: 'Client satisfaction', icon: 'smile', note: 'Measured on every project close-out' },
+    { value: 100, suffix: '%', label: 'Client satisfaction', icon: 'smile', note: 'Measured on every product launch' },
     { value: 1800, suffix: '+', label: 'Projects delivered', icon: 'rocket', note: 'Web, mobile, SaaS and enterprise' },
     { value: 16, suffix: '+', label: 'Years in business', icon: 'calendar', note: 'Building software since 2010' },
     { value: 4.9, suffix: '/5', label: 'Rating on Clutch', icon: 'star', note: 'From 95 verified client reviews', dec: 1 },
@@ -273,12 +273,12 @@ export const FAQS = [
     a: 'Yes. We start with a code and architecture audit, fix the risks that matter first, and then add features or modernise step by step. No rewrite unless the numbers say it is cheaper than repair.' },
   { q: 'Do you build AI features into software?',
     a: 'Yes. We add AI assistants, retrieval search over your documents, automated document processing and agent workflows to new and existing products, with evaluation, guardrails and cost monitoring built in.' },
-  { q: 'How will we communicate during the project?',
+  { q: 'How will we communicate while you build with us?',
     a: 'You get a dedicated project manager, a shared board you can check any time, and a live demo every sprint. We work in your channels, whether that is Slack, Teams or email, and keep meetings short.' },
   { q: 'What happens after launch?',
     a: 'We monitor, fix and keep improving. Support and maintenance plans cover security updates, performance, hosting and new features, so the product keeps getting better as your users grow.' },
   { q: 'Why choose Agency Partner Interactive over a freelancer?',
-    a: 'You get strategy, design, engineering and QA in one accountable team, with 16+ years of delivery behind it and a 4.9 rating from 95 reviews on Clutch. If someone is out, your project keeps moving.' },
+    a: 'You get strategy, design, engineering and QA in one accountable team, with 16+ years of delivery behind it and a 4.9 rating from 95 reviews on Clutch. If someone is out, your product keeps moving.' },
 ];
 
 export const BUDGETS = ['Under $10k', '$10k – $25k', '$25k – $50k', '$50k – $100k', '$100k+', 'Not sure yet'];

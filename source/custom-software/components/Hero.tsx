@@ -50,7 +50,7 @@ function Rotator() {
   useEffect(() => {
     if (!ready) return;
     if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const t = setInterval(() => setI((x) => (x + 1) % HERO.images.length), 900);
+    const t = setInterval(() => setI((x) => (x + 1) % HERO.images.length), 2600);
     return () => clearInterval(t);
   }, [paused, ready]);
   return (

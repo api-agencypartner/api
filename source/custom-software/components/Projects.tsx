@@ -28,9 +28,9 @@ export default function Projects() {
         cards.forEach((c, i) => {
           if (!i) return;
           const prev = cards[i - 1];
-          const at = tl.duration() + 0.45; // a short hold on the current card before the next arrives
-          starts.push(at + 0.55);
-          tl.to(c, { yPercent: 0, duration: 1, ease: 'power1.inOut' }, at)
+          const at = tl.duration() + 0.9; // a short hold on the current card before the next arrives
+          starts.push(at + 0.65);
+          tl.to(c, { yPercent: 0, duration: 1.3, ease: 'power2.inOut' }, at)
             .to(q(c, '.case__img'), { scale: 1, yPercent: 0, duration: 1.2, ease: 'power1.out' }, at)
             .to(q(prev, '.case__inner'), { scale: 0.9, yPercent: -4, duration: 1, ease: 'power1.inOut' }, at)
             .to(q(prev, '.case__dim'), { opacity: 0.72, duration: 1 }, at)
@@ -41,7 +41,7 @@ export default function Projects() {
 
         gsap.timeline({
           scrollTrigger: {
-            trigger: wrap.current, start: 'top top', end: 'bottom bottom', scrub: 0.4,
+            trigger: wrap.current, start: 'top top', end: 'bottom bottom', scrub: 1,
             onUpdate: () => {
               const t = tl.time();
               let a = 0; starts.forEach((s, k) => { if (t >= s) a = k; });
@@ -66,11 +66,13 @@ export default function Projects() {
     <section className="work" id="work">
       <div className="work__head">
         <Tiles theme="light" />
-        <div className="wrap" data-reveal>
-          <Eyebrow>Projects</Eyebrow>
-          <h2 className="h2 h2--dark">Innovative work for <span className="accent">modern businesses</span></h2>
-          <p className="work__sub">Five products we designed and engineered, from consumer apps to enterprise trading platforms.</p>
-          <button className="btn btn--blue sec-cta" data-cta="projects">Start your project</button>
+        <div className="wrap sec-head--split work__row" data-reveal>
+          <div>
+            <Eyebrow>Projects</Eyebrow>
+            <h2 className="h2 h2--dark">Innovative work for <span className="accent">modern businesses</span></h2>
+            <p className="work__sub">Five products we designed and engineered, from consumer apps to enterprise trading platforms.</p>
+          </div>
+          <button className="btn btn--blue" data-cta="projects">Start your product</button>
         </div>
       </div>
       <div className="cases" ref={wrap} style={{ '--n': PROJECTS.length } as React.CSSProperties}>
@@ -92,7 +94,7 @@ export default function Projects() {
                       <p className="case__name"><span>{p.n} —</span> {p.name}</p>
                       <p className="case__desc">{p.desc}</p>
                     </div>
-                    <a className="btn btn--white" href={p.href}>View project <Icon name="arrowUR" size={18} /></a>
+                    <a className="btn btn--white" href={p.href}>View product <Icon name="arrowUR" size={18} /></a>
                   </div>
                 </div>
                 <div className="case__dim" aria-hidden />

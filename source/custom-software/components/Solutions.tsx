@@ -21,7 +21,7 @@ export default function Solutions() {
         st.current = ScrollTrigger.create({
           trigger: root.current, start: 'top top', end: 'bottom bottom',
           onUpdate: (s) => {
-            setA(Math.min(n - 1, Math.floor(s.progress * n)));
+            setA((cur) => { const raw = s.progress * n; const nx = Math.min(n - 1, Math.floor(raw)); return nx !== cur && Math.abs(raw - (nx > cur ? nx : cur)) < 0.12 ? cur : nx; });
             root.current?.style.setProperty('--sp', s.progress.toFixed(3));
           },
         });
@@ -86,7 +86,7 @@ export default function Solutions() {
                   <div key={x.id} className={'sol__text' + (i === a ? ' is-on' : '')} aria-hidden={i !== a}>
                     <h3>{x.title}</h3>
                     <p>{x.body}</p>
-                    <button className="link" tabIndex={i === a ? 0 : -1} data-cta="solution-tab" data-service={x.title}>Let’s discuss your {x.id === 'ai' ? 'AI project' : 'project'} <span className="link__arrow"><Icon name="arrow" size={14} /></span></button>
+                    <button className="link" tabIndex={i === a ? 0 : -1} data-cta="solution-tab" data-service={x.title}>Let’s discuss your {x.id === 'ai' ? 'AI product' : 'product'} <span className="link__arrow"><Icon name="arrow" size={14} /></span></button>
                   </div>
                 ))}
               </div>

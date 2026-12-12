@@ -57,7 +57,7 @@ export default function SidePanel({ opts, onClose }: { opts: Opts; onClose: () =
           {step === 2 && (
             <div className="panel__step" key="s2">
               <Eyebrow>Contact</Eyebrow>
-              <h2 className="panel__h">Tell us more about your project and <em>business goals.</em></h2>
+              <h2 className="panel__h">Tell us more about your product and <em>business goals.</em></h2>
               {when && <button type="button" className="panel__when" onClick={() => setStep(1)}><Icon name="calendar" size={16} /> {when}<span>Change</span></button>}
               <ProjectForm value={form} onChange={setForm} errors={errors} withService />
             </div>

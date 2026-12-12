@@ -59,7 +59,7 @@ export function validate(f: FormData) {
   if (!f.name.trim()) e.name = 'Please add your name';
   if (!/^[+\d][\d\s().-]{6,}$/.test(f.phone.trim())) e.phone = 'Add a phone number we can reach';
   if (!/^\S+@\S+\.\S+$/.test(f.email.trim())) e.email = 'Add a valid work email';
-  if (!f.message.trim()) e.message = 'A line or two about the project helps us prepare';
+  if (!f.message.trim()) e.message = 'A line or two about the product helps us prepare';
   if (!f.agree) e.agree = 'Please confirm so we can contact you';
   return e;
 }

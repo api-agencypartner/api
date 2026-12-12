@@ -17,11 +17,13 @@ export function Industries() {
     <div className="ind" id="industries">
       <div className="ind__bg"><Tiles theme="dark" /></div>
       <div className="wrap">
-        <div className="sec-head sec-head--center" data-reveal>
-          <Eyebrow light>Speciality</Eyebrow>
-          <h2 className="h2">Industries</h2>
-          <p className="sec-sub">From healthcare to professional services, we have built the kind of software your company needs, and we know the rules it has to follow.</p>
-          <button className="btn btn--line-dark sec-cta" data-cta="industries">Let’s Discuss Your Project</button>
+        <div className="sec-head sec-head--split" data-reveal>
+          <div>
+            <Eyebrow light>Speciality</Eyebrow>
+            <h2 className="h2">Industries</h2>
+            <p className="sec-sub sec-sub--left">From healthcare to professional services, we have built the kind of software your company needs, and we know the rules it has to follow.</p>
+          </div>
+          <button className="btn btn--line-dark" data-cta="industries">Let’s Discuss Your Product</button>
         </div>
         <div className="acc" data-reveal>
           {INDUSTRIES.map((x, i) => {
@@ -59,7 +61,7 @@ export function TechStack() {
       mm.add('(min-width: 1000px) and (min-height: 760px) and (prefers-reduced-motion: no-preference)', () => {
         st.current = ScrollTrigger.create({
           trigger: root.current, start: 'top top', end: 'bottom bottom',
-          onUpdate: (s) => { setA(Math.min(n - 1, Math.floor(s.progress * n))); root.current?.style.setProperty('--tp', s.progress.toFixed(3)); },
+          onUpdate: (s) => { setA((cur) => { const raw = s.progress * n; const nx = Math.min(n - 1, Math.floor(raw)); return nx !== cur && Math.abs(raw - (nx > cur ? nx : cur)) < 0.12 ? cur : nx; }); root.current?.style.setProperty('--tp', s.progress.toFixed(3)); },
         });
         return () => { st.current = null; };
       });
@@ -85,11 +87,13 @@ export function TechStack() {
   return (
     <div className="tech" id="tech" ref={root}>
       <div className="tech__stick"><div className="wrap">
-        <div className="sec-head sec-head--center" data-reveal>
-          <Eyebrow light>Tools &amp; technologies</Eyebrow>
-          <h2 className="h2">Tech Stack</h2>
-          <p className="sec-sub">Proven, well-supported technologies chosen for your product, your team and your budget. Never for hype.</p>
-          <button className="btn btn--line-dark sec-cta" data-cta="tech">Let’s Discuss Your Project</button>
+        <div className="sec-head sec-head--split" data-reveal>
+          <div>
+            <Eyebrow light>Tools &amp; technologies</Eyebrow>
+            <h2 className="h2">Tech Stack</h2>
+            <p className="sec-sub sec-sub--left">Proven, well-supported technologies chosen for your product, your team and your budget. Never for hype.</p>
+          </div>
+          <button className="btn btn--line-dark" data-cta="tech">Let’s Discuss Your Product</button>
         </div>
         <div className="sol__grid tech__grid">
           <div className="sol__tabs" ref={rowRef} role="tablist" aria-orientation="vertical" aria-label="Technology areas">

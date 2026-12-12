@@ -43,9 +43,12 @@ export default function Awards() {
   return (
     <section className="awd" ref={root} id="awards">
       <div className="awd__stick"><div className="wrap">
-        <div className="sec-head sec-head--center awd__head">
-          <Eyebrow>Recognition</Eyebrow>
-          <h2 className="h2 h2--dark">Awarded, certified and <span className="accent">compliance-ready</span></h2>
+        <div className="sec-head sec-head--split awd__head">
+          <div>
+            <Eyebrow>Recognition</Eyebrow>
+            <h2 className="h2 h2--dark">Awarded, certified and <span className="accent">compliance-ready</span></h2>
+          </div>
+          <button className="btn btn--blue" data-cta="awards">Work with an award-winning team</button>
         </div>
         <div className="awd__tabs" role="tablist" aria-label="Awards and partners">
           {SETS.map((s, i) => (
@@ -66,7 +69,6 @@ export default function Awards() {
             </div>
           ))}
         </div>
-        <div className="awd__cta"><button className="btn btn--blue" data-cta="awards">Work with an award-winning team</button></div>
       </div></div>
     </section>
   );

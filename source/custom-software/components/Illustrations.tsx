@@ -39,8 +39,7 @@ function Saas({ on }: { on: boolean }) {
         <div className="il-bar"><Dots /></div>
         <div className="il-side"><i className="b" /><i /><i /><i /><i /></div>
         <p className="il-lab" style={{ left: 92, top: 58 }}>Monthly recurring revenue</p>
-        <p className="il-big" style={{ left: 92, top: 76 }}><Count to={48240} active={on} prefix="$" /></p>
-        <span className="il-pill il-pill--cyan" style={{ left: 200, top: 82 }}>+12.4%</span>
+        <div className="il-kpi" style={{ left: 92, top: 76 }}><p className="il-big"><Count to={48240} active={on} prefix="$" /></p><span className="il-pill il-pill--cyan">+12.4%</span></div>
         <span className="il-pill" style={{ left: 334, top: 52 }}>30 days</span>
         <svg className="il-chart" viewBox="0 0 330 120" style={{ left: 76, top: 112, width: 330, height: 120 }}>
           <defs>
@@ -72,14 +71,14 @@ function Web({ on }: { on: boolean }) {
         <div className="il-bar"><Dots /><span className="il-url">app.yourproduct.com</span></div>
         <i className="il-sk" style={{ left: 24, top: 66, width: 180, height: 14 }} />
         <i className="il-sk il-sk--2" style={{ left: 24, top: 88, width: 130, height: 14 }} />
-        <i className="il-sk il-sk--3" style={{ left: 24, top: 114, width: 212, height: 6 }} />
-        <i className="il-sk il-sk--3" style={{ left: 24, top: 128, width: 170, height: 6 }} />
+        <i className="il-sk il-sk--3" style={{ left: 24, top: 114, width: 180, height: 6 }} />
+        <i className="il-sk il-sk--3" style={{ left: 24, top: 128, width: 146, height: 6 }} />
         <span className="il-btn" style={{ left: 24, top: 146 }}>Get started</span>
-        <span className="il-cursor" style={{ left: 176, top: 140 }} />
-        <div className="il-grad" style={{ left: 256, top: 62, width: 160, height: 112 }}><i /><i /><i /></div>
-        {[24, 160, 296].map((x, i) => <div key={x} className={'g il-tile' + (i === 1 ? ' is-c' : '')} style={{ left: x, top: 194, width: 120, height: 72 }}><i /><b /><b /></div>)}
+        <span className="il-cursor" style={{ left: 140, top: 158 }} />
+        <div className="il-grad" style={{ left: 226, top: 62, width: 104, height: 112 }}><i /><i /><i /></div>
+        {[24, 128, 232].map((x, i) => <div key={x} className={'g il-tile' + (i === 1 ? ' is-c' : '')} style={{ left: x, top: 194, width: 96, height: 72 }}><i /><b /><b /></div>)}
       </div>
-      <div className="g il-signin" style={{ left: 366, top: 88, width: 180, height: 196 }}>
+      <div className="g il-signin" style={{ left: 370, top: 70, width: 184, height: 200 }}>
         <p className="il-t1">Welcome back</p>
         <p className="il-t2">Sign in to your workspace</p>
         <span className="il-in">sara@company.com</span>
@@ -96,20 +95,20 @@ function Mobile({ on }: { on: boolean }) {
       <div className="g il-toast" style={{ left: 0, top: 36, width: 206, height: 66 }}>
         <span className="il-check">✓</span><p className="il-t1">Payment received</p><p className="il-t2">Just now · $1,240.00</p>
       </div>
-      <div className="il-phone" style={{ left: 216, top: 0, width: 172, height: 320 }}>
+      <div className="il-phone" style={{ left: 218, top: 4, width: 168, height: 292 }}>
         <span className="il-notch" />
         <p className="il-t1" style={{ left: 18, top: 44, fontSize: 14 }}>Good morning, Sara</p>
         <p className="il-t2" style={{ left: 18, top: 64 }}>2 orders in progress</p>
         <div className="il-order"><p>Order #2049</p><span>On the way · 12 min</span><i><b /></i></div>
         {[['Flat white', '$4.50', 1], ['Croissant', '$3.20', 0], ['Cold brew', '$5.00', 0]].map(([n, p, c], i) => (
-          <div key={n as string} className="il-row" style={{ top: 186 + i * 38 }}><span className={c ? 'c' : ''} /><p>{n}</p><em>{p}</em><b /></div>
+          <div key={n as string} className="il-row" style={{ top: 178 + i * 34 }}><span className={c ? 'c' : ''} /><p>{n}</p><em>{p}</em><b /></div>
         ))}
       </div>
-      <div className="il-phone il-phone--2" style={{ left: 388, top: 38, width: 150, height: 290 }}>
+      <div className="il-phone il-phone--2" style={{ left: 396, top: 34, width: 146, height: 262 }}>
         <span className="il-notch" />
         <p className="il-t1" style={{ left: 18, top: 44 }}>Analytics</p>
         <div className="il-ret"><p><Count to={38} active={on} prefix="+" suffix="%" /></p><span>Retention</span></div>
-        {[0, 1, 2].map((i) => <div key={i} className="il-row il-row--sk" style={{ top: 158 + i * 32 }}><span /><b /><b /></div>)}
+        {[0, 1, 2].map((i) => <div key={i} className="il-row il-row--sk" style={{ top: 160 + i * 30 }}><span /><b /><b /></div>)}
       </div>
       <span className="il-pill il-pill--plain" style={{ left: 0, top: 246 }}>iOS · Android · Cross-platform</span>
     </Scale>
@@ -123,7 +122,7 @@ function AI({ on }: { on: boolean }) {
         <span className="o1" /><span className="o2" /><span className="o3" />
         <i className="p p1" /><i className="p p2" /><i className="p p3" />
       </div>
-      <div className="il-core"><svg viewBox="0 0 24 24" width="28" height="28"><path fill="#fff" d="M12 2c.6 4.6 2.4 7.4 7 8-4.6.6-6.4 3.4-7 8-.6-4.6-2.4-7.4-7-8 4.6-.6 6.4-3.4 7-8z" /></svg></div>
+      <div className="il-core" style={{ top: 108 }}><svg viewBox="0 0 24 24" width="28" height="28"><path fill="#fff" d="M12 2c.6 4.6 2.4 7.4 7 8-4.6.6-6.4 3.4-7 8-.6-4.6-2.4-7.4-7-8 4.6-.6 6.4-3.4 7-8z" /></svg></div>
       <div className="g il-chat" style={{ left: 40, top: 30, width: 188, height: 48 }}><span className="il-av" /><p className="il-t1">Summarize this week’s tickets</p><p className="il-t2">You · 9:41</p></div>
       <span className="il-pill il-pill--violet" style={{ left: 326, top: 30 }}>RAG · Agents · Automations</span>
       <div className="g il-asst" style={{ left: 270, top: 178, width: 216, height: 90 }}>
@@ -142,7 +141,7 @@ function Enterprise({ on }: { on: boolean }) {
   ];
   return (
     <Scale active={on}>
-      <div className="g il-table" style={{ left: 30, top: 18, width: 340, height: 270 }}>
+      <div className="g il-table" style={{ left: 30, top: 6, width: 340, height: 290 }}>
         <p className="il-t1 il-th">Approvals</p><span className="il-pill" style={{ right: 16, top: 14 }}>This week</span>
         <div className="il-thead"><span>Request</span><span>Status</span><span>Amount</span></div>
         <div className="il-tbody">

@@ -32,11 +32,11 @@ export function Contact() {
           ) : (
             <>
               <Eyebrow>Contact</Eyebrow>
-              <h2 className="h2 h2--dark">Tell us more about your project and <span className="accent">business goals.</span></h2>
+              <h2 className="h2 h2--dark">Tell us more about your product and <span className="accent">business goals.</span></h2>
               {slot.date && <p className="contact__slot"><Icon name="calendar" size={16} /> {slot.date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}{slot.time ? ` at ${slot.time}` : ' · pick a time on the left'}</p>}
               <ProjectForm value={form} onChange={setForm} errors={errors} />
               <div className="contact__submit">
-                <button className="btn btn--blue btn--lg" type="submit">Send my project brief</button>
+                <button className="btn btn--blue btn--lg" type="submit">Send my product brief</button>
                 <p>Prefer to talk now? <a href={CONTACT.phoneHref}>{CONTACT.phone}</a></p>
               </div>
             </>
