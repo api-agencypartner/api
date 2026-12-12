@@ -984,3 +984,4 @@ a.rate:hover .rate__src { text-decoration: underline; }
 @media (min-width: 1000px) and (min-height: 680px) { .proc { height: 260vh; } }
 /* process: CTA sits under the heading */
 .proc__head.sec-head--split { flex-direction: column; align-items: flex-start; gap: 22px; }
+.ftr__h { font-weight: 500; letter-spacing: -.035em; }
