@@ -993,3 +993,7 @@ a.rate:hover .rate__src { text-decoration: underline; }
 /* hero email field 25% narrower on desktop; button keeps its size */
 @media (min-width: 901px) { .hero__form { width: fit-content; max-width: none; } .hero__form input { flex: none; width: 324px; } }
 @media (min-width: 1921px) { .hero__form input { width: 300px; } }
+/* quality cards: narrower, every title exactly two lines */
+.qe__belt .qcard { width: clamp(220px, 13.5vw, 270px); padding: 28px 26px 30px; }
+.qe__belt .qcard h3 { white-space: pre; font-size: clamp(19px, 1.2vw, 23px); line-height: 1.25; }
+.qe__belt .qcard img { margin-bottom: 28px; width: 56px; height: 56px; }

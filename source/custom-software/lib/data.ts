@@ -246,18 +246,18 @@ export const PROCESS = [
 ];
 
 export const QUALITY = [
-  { t: 'Functional testing', icon: img('qe-functional.png') },
-  { t: 'Integration testing', icon: img('qe-integration.png') },
-  { t: 'Regression testing', icon: img('qe-regression.png') },
-  { t: 'Accessibility testing', icon: img('qe-accessibility.png') },
-  { t: 'Usability testing', icon: img('qe-usability.png') },
-  { t: 'Performance testing', icon: img('qe-performance.png') },
-  { t: 'Security checks', icon: img('qe-security.png') },
-  { t: 'Code review', icon: img('qe-code.png') },
-  { t: 'Automated test suites', icon: img('qe-automation.png') },
-  { t: 'API & contract testing', icon: img('qe-api.png') },
-  { t: 'Cross-browser & device testing', icon: img('qe-browser.png') },
-  { t: 'User acceptance testing', icon: img('qe-uat.png') },
+  { t: 'Functional\ntesting', icon: img('qe-functional.png') },
+  { t: 'Integration\ntesting', icon: img('qe-integration.png') },
+  { t: 'Regression\ntesting', icon: img('qe-regression.png') },
+  { t: 'Accessibility\ntesting', icon: img('qe-accessibility.png') },
+  { t: 'Usability\ntesting', icon: img('qe-usability.png') },
+  { t: 'Performance\ntesting', icon: img('qe-performance.png') },
+  { t: 'Security\nchecks', icon: img('qe-security.png') },
+  { t: 'Code\nreview', icon: img('qe-code.png') },
+  { t: 'Automated\ntest suites', icon: img('qe-automation.png') },
+  { t: 'API & contract\ntesting', icon: img('qe-api.png') },
+  { t: 'Cross-browser &\ndevice testing', icon: img('qe-browser.png') },
+  { t: 'User acceptance\ntesting', icon: img('qe-uat.png') },
 ];
 
 export const FAQS = [

@@ -117,7 +117,7 @@ export function Quality() {
         </div>
         <button className="btn btn--outline" data-cta="quality">Let’s discuss your product</button>
       </div>
-      <div className="qe__marquee" aria-label={'Quality engineering practices: ' + QUALITY.map((q) => q.t).join(', ')}>
+      <div className="qe__marquee" aria-label={'Quality engineering practices: ' + QUALITY.map((q) => q.t.replace('\n', ' ')).join(', ')}>
         <div className="qe__belt">{cards(0)}{cards(1)}</div>
       </div>
     </section>
