@@ -114,7 +114,6 @@ export function Quality() {
         <div>
           <Eyebrow light>Standards</Eyebrow>
           <h2 className="h2">Quality engineering from first sprint to final release</h2>
-          <p className="sec-sub sec-sub--left">Demos hide problems; production finds them. So testing runs inside every sprint, not in a panic the week before launch, and you see the results in every demo.</p>
         </div>
         <button className="btn btn--outline" data-cta="quality">Let’s discuss your product</button>
       </div>
