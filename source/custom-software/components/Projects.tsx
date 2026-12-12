@@ -41,7 +41,7 @@ export default function Projects() {
 
         gsap.timeline({
           scrollTrigger: {
-            trigger: wrap.current, start: 'top top', end: 'bottom bottom', scrub: 1,
+            trigger: wrap.current, start: 'top top', end: 'bottom bottom', scrub: 0.6,
             onUpdate: () => {
               const t = tl.time();
               let a = 0; starts.forEach((s, k) => { if (t >= s) a = k; });

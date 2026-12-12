@@ -57,14 +57,14 @@ export default function Shell({ children }: { children: React.ReactNode }) {
     return () => io.disconnect();
   }, []);
 
-  // Every link to another site opens in a new tab (also for links added later).
+  // Every link to another site opens in a new tab. Marked once, and again at click time
+  // for links rendered later, so nothing runs while the page scrolls.
   useEffect(() => {
-    const mark = () => document.querySelectorAll<HTMLAnchorElement>('a[href^="http"]').forEach((a) => {
-      if (a.target !== '_blank') { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-    });
-    mark();
-    const mo = new MutationObserver(mark); mo.observe(document.body, { childList: true, subtree: true });
-    return () => mo.disconnect();
+    const set = (a: HTMLAnchorElement) => { if (a.target !== '_blank') { a.target = '_blank'; a.rel = 'noopener noreferrer'; } };
+    document.querySelectorAll<HTMLAnchorElement>('a[href^="http"]').forEach(set);
+    const onDown = (e: Event) => { const a = (e.target as HTMLElement).closest?.('a[href^="http"]') as HTMLAnchorElement | null; if (a) set(a); };
+    document.addEventListener('pointerdown', onDown, true); document.addEventListener('keydown', onDown, true);
+    return () => { document.removeEventListener('pointerdown', onDown, true); document.removeEventListener('keydown', onDown, true); };
   }, []);
 
   // Any element with data-cta opens the booking panel.

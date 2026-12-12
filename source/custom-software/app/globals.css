@@ -997,3 +997,5 @@ a.rate:hover .rate__src { text-decoration: underline; }
 .qe__belt .qcard { width: clamp(220px, 13.5vw, 270px); padding: 28px 26px 30px; }
 .qe__belt .qcard h3 { white-space: pre; font-size: clamp(19px, 1.2vw, 23px); line-height: 1.25; }
 .qe__belt .qcard img { margin-bottom: 28px; width: 56px; height: 56px; }
+/* tiles: fade is baked into the canvas now, no CSS mask or opacity layer */
+.tiles--light, .tiles--dark { -webkit-mask: none; mask: none; opacity: 1; }
