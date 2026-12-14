@@ -123,7 +123,7 @@ function AI({ on }: { on: boolean }) {
         <i className="p p1" /><i className="p p2" /><i className="p p3" />
       </div>
       <div className="il-core" style={{ top: 108 }}><svg viewBox="0 0 24 24" width="28" height="28"><path fill="#fff" d="M12 2c.6 4.6 2.4 7.4 7 8-4.6.6-6.4 3.4-7 8-.6-4.6-2.4-7.4-7-8 4.6-.6 6.4-3.4 7-8z" /></svg></div>
-      <div className="g il-chat" style={{ left: 40, top: 30, width: 188, height: 48 }}><span className="il-av" /><p className="il-t1">Summarize this week’s tickets</p><p className="il-t2">You · 9:41</p></div>
+      <div className="g il-chat" style={{ left: 40, top: 30, width: 222, height: 48 }}><span className="il-av" /><p className="il-t1">Summarize this week’s tickets</p><p className="il-t2">You · 9:41</p></div>
       <span className="il-pill il-pill--violet" style={{ left: 326, top: 30 }}>RAG · Agents · Automations</span>
       <div className="g il-asst" style={{ left: 270, top: 178, width: 216, height: 90 }}>
         <span className="il-spark">✦</span><p className="il-t1">Assistant</p><span className="il-pill il-pill--cyan il-pill--sm">Streaming</span>

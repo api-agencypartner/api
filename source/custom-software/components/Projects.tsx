@@ -72,7 +72,7 @@ export default function Projects() {
             <h2 className="h2 h2--dark">Innovative work for <span className="accent">modern businesses</span></h2>
             <p className="work__sub">Five products we designed and engineered, from consumer apps to enterprise trading platforms.</p>
           </div>
-          <button className="btn btn--blue" data-cta="projects">Start your product</button>
+          <button className="btn btn--blue" data-cta="projects">Let’s Discuss Your Project</button>
         </div>
       </div>
       <div className="cases" ref={wrap} style={{ '--n': PROJECTS.length } as React.CSSProperties}>
@@ -94,7 +94,7 @@ export default function Projects() {
                       <p className="case__name"><span>{p.n} —</span> {p.name}</p>
                       <p className="case__desc">{p.desc}</p>
                     </div>
-                    <a className="btn btn--white" href={p.href}>View product <Icon name="arrowUR" size={18} /></a>
+                    <a className="btn btn--outline-white" href={p.href}>View Case Study <Icon name="arrowUR" size={18} /></a>
                   </div>
                 </div>
                 <div className="case__dim" aria-hidden />

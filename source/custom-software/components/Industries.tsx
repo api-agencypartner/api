@@ -49,7 +49,7 @@ export function Industries() {
             <h2 className="h2">Industries</h2>
             <p className="sec-sub sec-sub--left">From healthcare to professional services, we have built the kind of software your company needs, and we know the rules it has to follow.</p>
           </div>
-          <button className="btn btn--line-dark" data-cta="industries">Let’s Discuss Your Product</button>
+          <button className="btn btn--line-dark" data-cta="industries">Let’s Discuss Your Project</button>
         </div>
         <div className="acc" data-reveal>
           {INDUSTRIES.map((x, i) => {
@@ -120,7 +120,7 @@ export function TechStack() {
             <h2 className="h2">Tech Stack</h2>
             <p className="sec-sub sec-sub--left">Proven, well-supported technologies chosen for your product, your team and your budget. Never for hype.</p>
           </div>
-          <button className="btn btn--line-dark" data-cta="tech">Let’s Discuss Your Product</button>
+          <button className="btn btn--line-dark" data-cta="tech">Let’s Discuss Your Project</button>
         </div>
         <div className="sol__grid tech__grid">
           <div className="sol__tabs" ref={rowRef} role="tablist" aria-orientation="vertical" aria-label="Technology areas">

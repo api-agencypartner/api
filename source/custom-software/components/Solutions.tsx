@@ -63,7 +63,7 @@ export default function Solutions() {
             <Eyebrow light>Solutions and expertise</Eyebrow>
             <h2 className="h2">See how we support <span className="accent">your growth</span></h2>
           </div>
-          <button className="btn btn--blue" data-cta="solutions">Book a strategy call</button>
+          <button className="btn btn--blue" data-cta="solutions">Book a consultation call</button>
         </div>
         <div className="sol__grid">
           <div className="sol__tabs" ref={rowRef} role="tablist" aria-orientation="vertical" aria-label="Solutions">

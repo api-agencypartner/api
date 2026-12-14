@@ -1011,3 +1011,11 @@ a.rate:hover .rate__src { text-decoration: underline; }
 /* reviews: stat label on one line; thumbnail fills the card height so there is no gap under it */
 .rv__stat small { max-width: none; white-space: nowrap; }
 @media (min-width: 1001px) { .rv__logo { aspect-ratio: auto; min-height: 100%; } }
+/* project cards: white outline CTA */
+.btn--outline-white { background: transparent; color: #fff; border: 1px solid #fff; }
+.btn--outline-white::before { background: #fff; }
+.btn--outline-white:hover { color: #000; }
+/* stat numbers: proportional digits so a "1" has no gap after it */
+.stat__v { font-variant-numeric: proportional-nums; }
+/* AI chat bubble: text keeps its right padding */
+.il-chat .il-t1, .il-chat .il-t2 { white-space: nowrap; }
