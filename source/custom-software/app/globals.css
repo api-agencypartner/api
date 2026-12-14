@@ -1019,3 +1019,7 @@ a.rate:hover .rate__src { text-decoration: underline; }
 .stat__v { font-variant-numeric: proportional-nums; }
 /* AI chat bubble: text keeps its right padding */
 .il-chat .il-t1, .il-chat .il-t2 { white-space: nowrap; }
+/* AI chat bubble sizes to its text, so the text can never touch or cross the edge */
+.il .il-chat { width: auto; height: auto; padding: 9px 18px 9px 46px; display: flex; flex-direction: column; gap: 4px; }
+.il .il-chat > .il-t1, .il .il-chat > .il-t2 { position: static; white-space: nowrap; line-height: 1.2; }
+.il .il-chat > .il-av { top: 50%; margin-top: -12px; }
