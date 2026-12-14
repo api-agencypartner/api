@@ -74,7 +74,7 @@ export function Process() {
             <Eyebrow light>Process</Eyebrow>
             <h2 className="h2">From idea to launch in <span className="accent">five clear steps</span></h2>
           </div>
-          <button className="btn btn--outline" data-cta="process">Let’s discuss your product</button>
+          <button className="btn btn--outline" data-cta="process">Let’s Discuss Your Project</button>
         </div>
         <div className="proc__stair" ref={stair}>
           <svg viewBox={size ? `0 0 ${size.w} ${size.h}` : '0 0 1 1'} className="proc__svg" aria-hidden>
@@ -115,7 +115,7 @@ export function Quality() {
           <Eyebrow light>Standards</Eyebrow>
           <h2 className="h2">Quality engineering from first sprint to final release</h2>
         </div>
-        <button className="btn btn--outline" data-cta="quality">Let’s discuss your product</button>
+        <button className="btn btn--outline" data-cta="quality">Let’s Discuss Your Project</button>
       </div>
       <div className="qe__marquee" aria-label={'Quality engineering practices: ' + QUALITY.map((q) => q.t.replace('\n', ' ')).join(', ')}>
         <div className="qe__belt">{cards(0)}{cards(1)}</div>
