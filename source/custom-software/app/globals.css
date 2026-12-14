@@ -1025,3 +1025,10 @@ a.rate:hover .rate__src { text-decoration: underline; }
 .il .il-chat > .il-av { top: 50%; margin-top: -12px; }
 /* the headline font has no "+" glyph: draw it in Onest at a matching weight */
 .hero__plus { font-family: var(--f); font-weight: 700; font-size: .78em; vertical-align: .08em; margin: 0 .02em; }
+/* industries: the content shows as the panel opens (revealed by the widening panel), not after it finishes */
+@media (min-width: 901px) {
+  .acc__body { transform: none; transition: opacity .25s linear; }
+  .acc__item.is-on .acc__body { transition: opacity .35s linear; transition-delay: 0s; }
+  .acc__item:not(.is-on) .acc__body { transition-duration: .15s; }
+  .acc__img img { transform: scale(1.08); transition: transform 1s cubic-bezier(.65, 0, .35, 1); }
+}
