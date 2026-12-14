@@ -80,7 +80,7 @@ export default function Projects() {
           {PROJECTS.map((p, i) => (
             <article className="case" key={p.name} aria-label={`${p.n} ${p.name}`} style={{ zIndex: i + 1 }}>
               <div className="case__inner">
-                <img className="case__img" src={p.img} alt={`${p.name} product shown on a device`} loading={i ? 'lazy' : 'eager'} decoding="async" />
+                <img className="case__img" src={p.img} srcSet={`${p.img} 1920w, ${p.img.replace(/\.webp$/, '-2x.webp')} 3840w`} sizes="100vw" alt={`${p.name} product shown on a device`} loading={i ? 'lazy' : 'eager'} decoding="async" />
                 <div className="case__shade" aria-hidden />
                 <div className="case__ui">
                   <p className="case__tag">{p.tag}</p>
