@@ -88,7 +88,7 @@ export default function Hero() {
       <div className="bars" aria-hidden>{BARS.map((h, k) => <i key={k} style={{ height: `${(h / 1143) * 100}%` }} />)}</div>
       <div className="wrap hero__top">
         <div className="hero__copy">
-          <p className="hero__kicker">{HERO.kicker.map((l) => <span key={l}>{l}</span>)}</p>
+          <p className="hero__kicker">{HERO.kicker.map((l) => <span key={l}>{l.split('+').flatMap((part, i) => i ? [<b key={i} className="hero__plus">+</b>, part] : [part])}</span>)}</p>
           <div className="hero__rating">
             <a href={CONTACT.clutch} className="rate" aria-label="Rated 4.9 from 95 Clutch reviews">
               <span className="rate__logo rate__logo--clutch" aria-hidden><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="20" fill="#17313B" /><path d="M24.6 25.2a7 7 0 1 1 0-10.4l2.3-2.3a10.3 10.3 0 1 0 0 15z" fill="#fff" /><circle cx="20.4" cy="20" r="3.3" fill="#FF3D2E" /></svg></span>

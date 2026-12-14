@@ -1023,3 +1023,5 @@ a.rate:hover .rate__src { text-decoration: underline; }
 .il .il-chat { width: auto; height: auto; padding: 9px 18px 9px 46px; display: flex; flex-direction: column; gap: 4px; }
 .il .il-chat > .il-t1, .il .il-chat > .il-t2 { position: static; white-space: nowrap; line-height: 1.2; }
 .il .il-chat > .il-av { top: 50%; margin-top: -12px; }
+/* the headline font has no "+" glyph: draw it in Onest at a matching weight */
+.hero__plus { font-family: var(--f); font-weight: 700; font-size: .78em; vertical-align: .08em; margin: 0 .02em; }

@@ -13,7 +13,7 @@ export const CONTACT = {
 };
 
 export const HERO = {
-  kicker: ['Software built to ship.', 'Engineered to scale.'],
+  kicker: ['Top 100 on Clutch.', '1,800+ projects behind it.'],
   title: ['Custom Software', 'Development'],
   tagline: ['Building AI-Native', 'Digital Experiences'],
   microcopy: 'Free 30-min call · NDA on request · Senior team from day one',
