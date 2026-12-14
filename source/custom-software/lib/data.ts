@@ -96,33 +96,33 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
-    n: '01', name: 'Lilli Health', tag: 'iOS & Android app · Branding', img: img('case-1.webp'),
-    desc: 'A nutrition app that helps people eat for mind and body, designed, built and launched on both app stores.',
-    href: 'https://www.behance.net/gallery/222510657/Lilli-Health-Mobile-Application-UIUX', verified: true,
-    stats: [{ v: '345%', l: 'Traffic surge' }, { v: '120%', l: 'Rise in app signups' }],
+    n: '01', name: 'SEONIC', tag: 'AI SEO platform · Web app', img: img('case-seonic.webp'),
+    desc: 'An AI SEO workspace for campaigns, keyword analysis and content generation, with credit-based purchasing built in.',
+    href: 'https://agencypartner.com/case-studies/seoniic/', verified: false,
+    stats: [{ v: '100%', l: 'AI SEO workflow' }, { v: '75%', l: 'User growth' }],
   },
   {
-    n: '02', name: 'Holistic Health', tag: 'Web platform · UX/UI', img: img('case-2.webp'),
+    n: '02', name: 'Holistic Health', tag: 'Web platform · UX/UI', img: img('case-holistic.webp'),
     desc: 'A searchable library of verified remedies, supplements and food sources, organised by symptom and evidence level.',
     href: 'https://agencypartner.com/case-study/', verified: false,
     stats: [{ v: '90%', l: 'Improved operational efficiency' }, { v: '89%', l: 'Higher user engagement' }],
   },
   {
-    n: '03', name: 'New Life Campus', tag: 'Student & admin portals', img: img('case-3.webp'),
+    n: '03', name: 'New Life Campus', tag: 'Student & admin portals', img: img('case-nlc.webp'),
     desc: 'Student and admin portals that digitised university move-in: onboarding, shipments, deadlines and reporting in one place.',
     href: 'https://agencypartner.com/case-studies/new-life-campus/', verified: false,
     stats: [{ v: '80%', l: 'Faster operations management' }, { v: '90%', l: 'Improved platform scalability' }],
   },
   {
-    n: '04', name: 'Swift Unity', tag: 'Operations dashboard · Web app', img: img('case-4.webp'),
+    n: '04', name: 'Swift Unity', tag: 'Operations dashboard · Web app', img: img('case-swift.webp'),
     desc: 'A multi-vendor e-commerce platform for managing businesses, orders, leads and payouts, with live earnings reporting.',
     href: 'https://www.behance.net/gallery/222511141/Swift-Unity-Web-Application-UIUX', verified: false,
     stats: [{ v: '90%', l: 'Improved operational efficiency' }, { v: '89%', l: 'Higher user engagement' }],
   },
   {
-    n: '05', name: 'ISC', tag: 'Trading admin platform · Web app', img: img('case-5.webp'),
-    desc: 'An admin platform for firms, traders and trade requests, with approval flows and live activity tracking.',
-    href: 'https://agencypartner.com/case-study/', verified: false,
+    n: '05', name: 'Healthy Mind Map', tag: 'iOS & Android app · Branding', img: img('case-hmm.webp'),
+    desc: 'A nutrition app that helps people eat for mind and body, designed, built and launched on both app stores.',
+    href: 'https://www.behance.net/gallery/222510657/Lilli-Health-Mobile-Application-UIUX', verified: false,
     stats: [{ v: '90%', l: 'Improved operational efficiency' }, { v: '89%', l: 'Higher user engagement' }],
   },
 ];
