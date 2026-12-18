@@ -1,47 +1,31 @@
 'use client';
 import { useState } from 'react';
-import Calendar, { Slot } from './Calendar';
-import ProjectForm, { emptyForm, FormData, validate } from './ProjectForm';
+import HubSpotMeetings from './HubSpotMeetings';
 import { CONTACT, FAQS, img } from '@/lib/data';
 import { Eyebrow, Icon } from './Icons';
 import Tiles from './Tiles';
 
+// Booking section. The embed holds HubSpot's calendar, time slots and form,
+// so every booking from here is created in HubSpot.
 export function Contact() {
-  const [slot, setSlot] = useState<Slot>({ date: null, time: null });
-  const [form, setForm] = useState<FormData>(emptyForm());
-  const [errors, setErrors] = useState<Partial<Record<keyof FormData, string>>>({});
-  const [sent, setSent] = useState(false);
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const er = validate(form); setErrors(er);
-    if (!Object.keys(er).length) setSent(true);
-  };
   return (
     <section className="contact" id="contact">
       <Tiles theme="light" className="tiles--bottom" />
       <div className="wrap contact__grid">
-        <div className="contact__cal" data-reveal><Calendar value={slot} onChange={setSlot} /></div>
-        <form className="contact__form" onSubmit={submit} noValidate data-reveal>
-          {sent ? (
-            <div className="contact__done">
-              <span className="panel__tick"><Icon name="check" size={34} stroke={2.5} /></span>
-              <h2 className="h2 h2--dark">Thanks, {form.name.split(' ')[0]}. We’re on it.</h2>
-              <p>{slot.date && slot.time ? `We’ll call you on ${slot.date.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })} at ${slot.time}.` : 'A strategist will reply within one business day.'} Watch {form.email} for a confirmation.</p>
-              <p className="panel__demo">Preview only: this form does not send anything yet.</p>
-            </div>
-          ) : (
-            <>
-              <Eyebrow>Contact</Eyebrow>
-              <h2 className="h2 h2--dark">Tell us more about your product and <span className="accent">business goals.</span></h2>
-              {slot.date && <p className="contact__slot"><Icon name="calendar" size={16} /> {slot.date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}{slot.time ? ` at ${slot.time}` : ' · pick a time on the left'}</p>}
-              <ProjectForm value={form} onChange={setForm} errors={errors} />
-              <div className="contact__submit">
-                <button className="btn btn--blue btn--lg" type="submit">Send my product brief</button>
-                <p>Prefer to talk now? <a href={CONTACT.phoneHref}>{CONTACT.phone}</a></p>
-              </div>
-            </>
-          )}
-        </form>
+        <div className="contact__copy" data-reveal>
+          <Eyebrow>Contact</Eyebrow>
+          <h2 className="h2 h2--dark">Tell us more about your product and <span className="accent">business goals.</span></h2>
+          <p className="contact__lead">Pick a time for a free 30-minute call. Add a few details about your project and a senior strategist will come prepared.</p>
+          <ul className="contact__list">
+            <li><Icon name="check" size={18} /> Instant calendar invite after you book</li>
+            <li><Icon name="check" size={18} /> NDA on request before we talk specifics</li>
+            <li><Icon name="check" size={18} /> Leave with next steps and a rough timeline</li>
+          </ul>
+          <p className="contact__phone">Prefer to talk now? <a href={CONTACT.phoneHref}>{CONTACT.phone}</a></p>
+        </div>
+        <div className="contact__embed" data-reveal>
+          <HubSpotMeetings />
+        </div>
       </div>
     </section>
   );
